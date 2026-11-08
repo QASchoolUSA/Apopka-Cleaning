@@ -38,6 +38,7 @@ export default function HomePage() {
     name: business.name,
     url: `${business.url}/`,
     email: business.email,
+    ...(business.phone ? { telephone: business.phone } : {}),
     priceRange: "$$",
     image:
       "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=2400&q=80",

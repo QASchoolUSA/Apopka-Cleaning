@@ -4,7 +4,7 @@ import { business, services } from "@/lib/services";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = business.url.replace(/\/$/, "");
   // Stable release dates prevent sitemap timestamps from shifting on every request.
-  const siteUpdated = new Date("2026-10-31T00:00:00.000Z");
+  const siteUpdated = new Date("2026-11-08T00:00:00.000Z");
   const guideUpdated = new Date("2026-10-19T00:00:00.000Z");
 
   const staticRoutes: MetadataRoute.Sitemap = [

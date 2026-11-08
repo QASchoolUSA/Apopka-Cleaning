@@ -34,6 +34,7 @@ export default function ContactPage() {
     name: business.name,
     url: `${business.url}/`,
     email: business.email,
+    ...(business.phone ? { telephone: business.phone } : {}),
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",

@@ -39,6 +39,10 @@
     {
       "pattern": "apopkacleaning.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "www.apopkacleaning.com",
+      "custom_domain": true
     }
   ]
 }
