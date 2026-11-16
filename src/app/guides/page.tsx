@@ -141,6 +141,14 @@ export default function GuidesIndexPage() {
             .
           </p>
           <p className="mt-4 max-w-3xl text-[var(--muted-fg)] leading-relaxed">
+            We write for Apopka neighborhoods and nearby Orange County pockets where
+            lake trails, yard sand, and spring oak pollen show up on floors and HVAC
+            returns—think homes around Lake Apopka&apos;s eastern side streets, newer
+            subdivisions off SR 429, and established blocks closer to downtown Apopka.
+            Guides stay practical: what changes a quote, when maintenance beats a deep
+            reset, and how humidity affects bathroom and soft-surface cadence.
+          </p>
+          <p className="mt-4 max-w-3xl text-[var(--muted-fg)] leading-relaxed">
             Start with{" "}
             <Link
               href={COST_GUIDE}
@@ -148,7 +156,9 @@ export default function GuidesIndexPage() {
             >
               How much does house cleaning cost in Apopka, FL?
             </Link>{" "}
-            — then pick the matching service leaf and book online.
+            — then pick the matching service leaf and book online. More local how-tos
+            (move-out checklists, recurring cadence tips) will land here as we publish
+            them, always with links back to quote and service pages.
           </p>
         </div>
       </section>

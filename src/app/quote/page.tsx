@@ -3,14 +3,33 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { QuoteWithServiceParam } from "@/components/QuoteWithServiceParam";
 import { getPricingConfig } from "@/lib/pricing-config";
-import { business, services } from "@/lib/services";
+import { business, getService, services } from "@/lib/services";
 
-export const metadata: Metadata = {
-  title: "Free Quote & Book Cleaning",
-  description:
-    "Calculate your cleaning price instantly and book a visit with Apopka Cleaning in Apopka, FL. Residential, deep clean, move-out, and commercial estimates.",
-  alternates: { canonical: `${business.url}/quote` },
+type PageProps = {
+  searchParams: Promise<{ service?: string }>;
 };
+
+export async function generateMetadata({
+  searchParams,
+}: PageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const service = params.service ? getService(params.service) : undefined;
+
+  if (service) {
+    return {
+      title: `${service.name} Quote & Book`,
+      description: `Calculate your ${service.name.toLowerCase()} price instantly and book a visit with Apopka Cleaning in Apopka, FL. Transparent scopes—no surprise upsells.`,
+      alternates: { canonical: `${business.url}/quote` },
+    };
+  }
+
+  return {
+    title: "Free Quote & Book Cleaning",
+    description:
+      "Calculate your cleaning price instantly and book a visit with Apopka Cleaning in Apopka, FL. Residential, deep clean, move-out, and commercial estimates.",
+    alternates: { canonical: `${business.url}/quote` },
+  };
+}
 
 const faqs = [
   {
@@ -27,8 +46,10 @@ const faqs = [
   },
 ] as const;
 
-export default async function QuotePage() {
+export default async function QuotePage({ searchParams }: PageProps) {
+  const params = await searchParams;
   const config = await getPricingConfig();
+  const service = params.service ? getService(params.service) : undefined;
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -48,8 +69,12 @@ export default async function QuotePage() {
       />
 
       <PageHero
-        title="Get a free quote"
-        subtitle="See your price in minutes, then book a visit for your Apopka address. Clear scopes—no surprise upsells at the door."
+        title={service ? `${service.shortName} quote` : "Get a free quote"}
+        subtitle={
+          service
+            ? `See your ${service.name.toLowerCase()} price in minutes, then book a visit for your Apopka address.`
+            : "See your price in minutes, then book a visit for your Apopka address. Clear scopes—no surprise upsells at the door."
+        }
         image="https://images.unsplash.com/photo-1556911220-bff31c28b687?auto=format&fit=crop&w=2400&q=80"
         imageAlt="Bright organized kitchen ready after cleaning"
         primaryCta={{ label: "Jump to calculator", href: "#calculator" }}
