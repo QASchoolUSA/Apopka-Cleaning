@@ -20,6 +20,7 @@ export async function generateMetadata({
       title: `${service.name} Quote & Book`,
       description: `Calculate your ${service.name.toLowerCase()} price instantly and book a visit with Apopka Cleaning in Apopka, FL. Transparent scopes—no surprise upsells.`,
       alternates: { canonical: `${business.url}/quote` },
+      robots: { index: false, follow: true },
     };
   }
 

@@ -49,7 +49,7 @@ export function PageHero({
         <div className="max-w-2xl animate-fade-up">
           {brand ? (
             <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.75rem,8vw,5.25rem)] font-semibold leading-[0.95] tracking-tight text-white">
-              Apopka Cleaning
+              Professional Cleaning in Apopka, FL
             </h1>
           ) : (
             <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.05] tracking-tight text-white">
@@ -58,7 +58,7 @@ export function PageHero({
           )}
           {brand && (
             <p className="mt-4 font-[family-name:var(--font-display)] text-xl text-white/90 md:text-2xl">
-              {title}
+              Apopka Cleaning · {title}
             </p>
           )}
           <p className="mt-4 max-w-lg text-base leading-relaxed text-white/80 md:text-lg">

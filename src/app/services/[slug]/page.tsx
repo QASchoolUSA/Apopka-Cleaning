@@ -85,6 +85,12 @@ export default async function ServiceDetailPage({ params }: Props) {
       url: `${business.url}/`,
       email: business.email,
       ...(business.phone ? { telephone: business.phone } : {}),
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Apopka",
+        addressRegion: "FL",
+        addressCountry: "US",
+      },
       areaServed: business.area,
     },
     areaServed: {
